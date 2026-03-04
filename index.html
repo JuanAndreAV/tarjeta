@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para mi amor 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Tangerine:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #e8526a;
+      --blush:   #f9c8d0;
+      --cream:   #fff8f3;
+      --gold:    #c9a84c;
+      --deep:    #3a1a22;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Floating petals background ── */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      font-size: 1.4rem;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh)  rotate(360deg); opacity: 0; }
+    }
+
+    /* ── Card container ── */
+    .scene {
+      perspective: 1200px;
+      width: min(90vw, 440px);
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      padding-bottom: 140%;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 1.1s cubic-bezier(.45,.05,.55,.95);
+      cursor: pointer;
+    }
+
+    .card.flipped { transform: rotateY(180deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.55),
+        0 0 0 1px rgba(201,168,76,.25);
+    }
+
+    /* ── FRONT ── */
+    .front {
+      background: linear-gradient(160deg, #1a0610 0%, #3a1a22 50%, #220e18 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 30%, rgba(232,82,106,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 70% 70%, rgba(201,168,76,.08) 0%, transparent 70%);
+    }
+
+    .border-ornament {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(201,168,76,.35);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .border-ornament::before, .border-ornament::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: .7rem;
+      opacity: .7;
+    }
+    .border-ornament::before { top: -8px; left: 50%; transform: translateX(-50%); }
+    .border-ornament::after  { bottom: -8px; left: 50%; transform: translateX(-50%); }
+
+    .big-heart {
+      font-size: 4.5rem;
+      filter: drop-shadow(0 0 24px rgba(232,82,106,.7));
+      animation: heartbeat 1.6s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.15); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.1); }
+      56%       { transform: scale(1); }
+    }
+
+    .front-title {
+      font-family: 'Tangerine', cursive;
+      font-size: 3.6rem;
+      color: var(--blush);
+      text-shadow: 0 0 30px rgba(232,82,106,.5);
+      line-height: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .front-subtitle {
+      font-size: 1rem;
+      color: rgba(249,200,208,.55);
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 28px;
+      font-size: .78rem;
+      color: rgba(249,200,208,.4);
+      letter-spacing: .12em;
+      animation: pulse-hint 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-hint {
+      0%, 100% { opacity: .4; }
+      50%       { opacity: .9; }
+    }
+
+    /* ── BACK ── */
+    .back {
+      background: var(--cream);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 36px 32px;
+    }
+
+    .back-header {
+      text-align: center;
+    }
+
+    .back-heart-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .back-heart-row span {
+      font-size: 1rem;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+    .back-heart-row span:nth-child(2) { animation-delay: .2s; }
+    .back-heart-row span:nth-child(3) { animation-delay: .4s; }
+
+    .back-title {
+      font-family: 'Tangerine', cursive;
+      font-size: 3.4rem;
+      color: var(--rose);
+      line-height: 1.05;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto;
+    }
+
+    .message {
+      font-size: 1.08rem;
+      color: var(--deep);
+      line-height: 1.85;
+      text-align: center;
+      font-style: italic;
+      flex: 1;
+    }
+
+    .message strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--rose);
+    }
+
+    .signature {
+      margin-top: 18px;
+      text-align: center;
+    }
+    .signature p {
+      font-size: .85rem;
+      color: rgba(58,26,34,.5);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .signature .name {
+      font-family: 'Tangerine', cursive;
+      font-size: 2.4rem;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    /* ── Burst sparkles on open ── */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      opacity: 0;
+    }
+    .sparkle.active {
+      animation: sparkle-fly .9s ease-out forwards;
+    }
+    @keyframes sparkle-fly {
+      0%   { opacity: 1; transform: translate(0,0) scale(1); }
+      100% { opacity: 0; transform: var(--tx) scale(0); }
+    }
+
+    /* ── Entrance animation ── */
+    .scene {
+      animation: entrance .8s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes entrance {
+      from { opacity: 0; transform: translateY(40px) scale(.9); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div id="petals"></div>
+
+<!-- Sparkles container -->
+<div id="sparkles"></div>
+
+<!-- Card -->
+<div class="scene">
+  <div class="card" id="card" onclick="flipCard()">
+
+    <!-- FRONT -->
+    <div class="face front">
+      <div class="border-ornament"></div>
+      <div class="big-heart">❤️</div>
+      <h1 class="front-title">Feliz Día,<br/>Mi Amor</h1>
+      <p class="front-subtitle">✦ &nbsp; con todo mi corazón &nbsp; ✦</p>
+      <span class="tap-hint">toca para abrir &nbsp;✦</span>
+    </div>
+
+    <!-- BACK -->
+    <div class="face back">
+      <div class="back-header">
+        <div class="back-heart-row">
+          <span>🌹</span><span>❤️</span><span>🌹</span>
+        </div>
+        <h2 class="back-title">Para ti,<br/>mi Novi</h2>
+      </div>
+
+      <div class="divider"></div>
+
+      <p class="message">
+        Hoy y cada día quiero abrazarte<br/>
+         eres la <strong>sonrisa</strong> que ilumina mis mañanas<br/>
+        y la <strong>calma</strong> que abraza mis noches.<br/><br/>
+        Gracias por elegirme, por reír conmigo,<br/>
+        por ser mi mejor amiga y solo por ser quien eres.<br/><br/>
+        Te amo con todo lo que soy. 💕
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="signature">
+        <p>con todo mi tonti amor,</p>
+        <span class="name">tuyo siempre</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ── Falling petals ──
+  const petalEmojis = ['🌸','🌹','💮','🌺','💕','✨','💗'];
+  const petalContainer = document.getElementById('petals');
+
+  function createPetal() {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (.8 + Math.random() * 1.2) + 'rem';
+    const dur = 5 + Math.random() * 8;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * -dur + 's';
+    petalContainer.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 2) * 1000);
+  }
+
+  for (let i = 0; i < 18; i++) createPetal();
+  setInterval(createPetal, 700);
+
+  // ── Card flip & sparkle burst ──
+  let flipped = false;
+
+  function flipCard() {
+    flipped = !flipped;
+    document.getElementById('card').classList.toggle('flipped', flipped);
+    if (flipped) burstSparkles();
+  }
+
+  function burstSparkles() {
+    const card = document.getElementById('card');
+    const rect = card.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top  + rect.height / 2;
+    const glyphs = ['✨','💖','🌸','💕','⭐','🌹','💗'];
+    const container = document.getElementById('sparkles');
+
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+      el.style.left = cx + 'px';
+      el.style.top  = cy + 'px';
+      const angle = Math.random() * 2 * Math.PI;
+      const dist  = 80 + Math.random() * 180;
+      el.style.setProperty('--tx', `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`);
+      el.style.animationDelay = Math.random() * .3 + 's';
+      container.appendChild(el);
+      setTimeout(() => el.classList.add('active'), 10);
+      setTimeout(() => el.remove(), 1200);
+    }
+  }
+</script>
+</body>
+</html>
